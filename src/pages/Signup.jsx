@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import axios from 'axios'
 import AuthLayout from '../components/AuthLayout'
+import { API_BASE } from '../services/api'
 import { GoogleIcon } from '../components/Icons'
 
 const art = (
@@ -48,7 +49,7 @@ export default function Signup() {
     setLoading(true)
     try {
       const body = new URLSearchParams({ username: u, password: p, email: em })
-      const res = await axios.post('https://nestfinder-2.onrender.com/adduser', body, { withCredentials: true })
+      const res = await axios.post(`${API_BASE}/adduser`, body, { withCredentials: true })
       const data = res.data
       setSuccess(data?.message || 'Signup successful! Redirecting...')
 

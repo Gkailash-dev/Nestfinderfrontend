@@ -17,8 +17,8 @@ export default function ProtectedRoute({ children }) {
           localStorage.setItem('loggedIn', 'true')
           setStatus('in')
         } else {
-          ;['role', 'loggedIn', 'token', 'user'].forEach((k) => localStorage.removeItem(k))
-          setStatus('out')
+          // Guest per the server: only trust the local login flag; never wipe it here (avoids login redirect loops).
+          setStatus(isLoggedIn() ? 'in' : 'out')
         }
       })
       .catch(() => {

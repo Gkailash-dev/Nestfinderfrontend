@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import axios from 'axios'
+import { API_BASE } from '../services/api'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 
@@ -19,7 +20,6 @@ export default function AddProperty() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
   const [success, setSuccess] = useState(null)
-  const navigate = useNavigate()
 
   useEffect(() => {
     if (!imageFile) { setPreview(null); return }
@@ -51,7 +51,7 @@ export default function AddProperty() {
 
     setLoading(true)
     try {
-      const res = await axios.post('https://nestfinder-2.onrender.com/add', data, { withCredentials: true })
+      const res = await axios.post(`${API_BASE}/add`, data, { withCredentials: true })
       setSuccess(res.data?.message || 'Property added successfully')
       setOwnerName('')
       setPhoneNumber('')
@@ -67,7 +67,7 @@ export default function AddProperty() {
       console.error('Add property failed', err)
       const resp = err?.response
       if (resp?.status === 401 || resp?.status === 403) {
-        navigate('/login')
+        setError('Your session was not accepted by the server. Please log in again.')
         return
       }
       const msg = resp?.data?.message || resp?.data || err.message || 'Failed to add property'
