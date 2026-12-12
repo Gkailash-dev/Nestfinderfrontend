@@ -1,10 +1,11 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
-import { useLocation } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { apiFetch } from '../services/api'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import PropertyCard from '../components/PropertyCard'
 import PropertyDialog from '../components/PropertyDialog'
+import { isLoggedIn, rememberNext, takeNext } from '../components/propertyUtils'
 
 const TYPES = [
   { value: 'ALL', label: 'All' },
@@ -15,6 +16,8 @@ const TYPES = [
 
 export default function UserProducts() {
   const location = useLocation()
+  const navigate = useNavigate()
+  const loggedIn = isLoggedIn()
   const params = new URLSearchParams(location.search)
   const message = params.get('message')
 
@@ -34,6 +37,13 @@ export default function UserProducts() {
   useEffect(() => {
     localStorage.setItem('favorites', JSON.stringify(favorites))
   }, [favorites])
+
+  // A guest who asked to add a property is sent on to the form once logged in.
+  useEffect(() => {
+    if (!isLoggedIn()) return
+    const next = takeNext()
+    if (next) navigate(next, { replace: true })
+  }, [navigate])
 
   useEffect(() => {
     let cancelled = false
@@ -99,9 +109,16 @@ export default function UserProducts() {
     <>
       <Navbar />
       <main className="wrap">
-        <div className="page-head">
-          <h1 className="page-title">Browse rentals</h1>
-          {!loading && !error && <p className="muted" aria-live="polite">{filtered.length} {filtered.length === 1 ? 'property' : 'properties'} found</p>}
+        <div className="page-head" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'end', gap: 16, flexWrap: 'wrap' }}>
+          <div>
+            <h1 className="page-title">Browse rentals</h1>
+            {!loading && !error && <p className="muted" aria-live="polite">{filtered.length} {filtered.length === 1 ? 'property' : 'properties'} found</p>}
+          </div>
+          {loggedIn ? (
+            <Link className="btn" to="/add-property">+ Add property</Link>
+          ) : (
+            <Link className="btn ghost" to="/login" onClick={() => rememberNext('/add-property')}>Log in to add a property</Link>
+          )}
         </div>
         {message && <div className="alert okk" role="status">{message}</div>}
 
