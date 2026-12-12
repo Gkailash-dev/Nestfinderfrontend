@@ -7,7 +7,6 @@ import AddProperty from './pages/AddProperty'
 import AdminDashboard from './pages/AdminDashboard'
 import UserProducts from './pages/UserProducts'
 import ProtectedRoute from './components/ProtectedRoute'
-import './App.css'
 
 export default function App() {
   return (
