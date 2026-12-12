@@ -12,13 +12,15 @@ export default function ProtectedRoute({ children }) {
     apiFetch('/who')
       .then((who) => {
         if (!alive) return
-        if (who?.role || (who?.who && who.who !== 'Guest')) {
-          if (who.role) localStorage.setItem('role', who.role)
+        const name = typeof who === 'string' ? who.trim() : who?.who
+        if (who?.role || (name && name !== 'Guest')) {
+          if (who?.role) localStorage.setItem('role', who.role)
           localStorage.setItem('loggedIn', 'true')
           setStatus('in')
         } else {
-          ;['role', 'loggedIn', 'token', 'user'].forEach((k) => localStorage.removeItem(k))
-          setStatus('out')
+          // Server says guest. If this browser has a login flag (set by a successful login),
+          // keep the form open: the server still rejects an unauthenticated /add.
+          setStatus(isLoggedIn() ? 'in' : 'out')
         }
       })
       .catch(() => {

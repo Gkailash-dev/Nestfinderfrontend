@@ -30,7 +30,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .links{display:flex;gap:4px;margin-left:auto;align-items:center}
 .links a,.links button.navlink{padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.93rem;color:var(--muted);border:0;background:none;cursor:pointer}
 .links a:hover,.links a.on,.links button.navlink:hover{background:var(--sand);color:var(--ink)}
-.links a.btn{color:#fff}
+.links a.btn{background:var(--primary);color:#fff}
 .links a.btn:hover{background:var(--primary-d);color:#fff}
 .menu{display:none;margin-left:auto;background:var(--sand);border:0;border-radius:12px;width:44px;height:44px;cursor:pointer;place-items:center}
 @media(max-width:860px){
