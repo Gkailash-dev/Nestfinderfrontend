@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { apiFetch } from '../services/api'
 import Navbar from '../components/Navbar'
-import { isLoggedIn } from '../components/propertyUtils'
+import useAuth from '../components/useAuth'
 import Footer from '../components/Footer'
 import PropertyCard from '../components/PropertyCard'
 import PropertyDialog from '../components/PropertyDialog'
@@ -34,7 +34,7 @@ export default function Home() {
   const [q, setQ] = useState('')
   const timer = useRef(null)
   const navigate = useNavigate()
-  const loggedIn = isLoggedIn()
+  const { loggedIn } = useAuth()
 
   async function fetchWho() {
     try {

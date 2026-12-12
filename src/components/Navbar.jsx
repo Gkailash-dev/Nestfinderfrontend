@@ -1,12 +1,12 @@
 import React, { useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { HouseIcon, MenuIcon } from './Icons'
-import { isLoggedIn, isAdmin } from './propertyUtils'
+import useAuth from './useAuth'
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const navigate = useNavigate()
-  const loggedIn = isLoggedIn()
+  const { loggedIn, admin } = useAuth()
   const close = () => setOpen(false)
 
   function handleLogout() {
@@ -32,7 +32,7 @@ export default function Navbar() {
           <NavLink to="/" end className={cls} onClick={close}>Home</NavLink>
           <NavLink to="/user/user_product" className={cls} onClick={close}>Browse</NavLink>
           {loggedIn && <NavLink to="/add-property" className={cls} onClick={close}>Add property</NavLink>}
-          {isAdmin() && <NavLink to="/admin/dashboard" className={cls} onClick={close}>Admin</NavLink>}
+          {admin && <NavLink to="/admin/dashboard" className={cls} onClick={close}>Admin</NavLink>}
           {loggedIn ? (
             <button className="navlink" onClick={handleLogout}>Log out</button>
           ) : (

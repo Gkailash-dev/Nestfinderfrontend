@@ -5,7 +5,7 @@ import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import PropertyCard from '../components/PropertyCard'
 import PropertyDialog from '../components/PropertyDialog'
-import { isLoggedIn } from '../components/propertyUtils'
+import useAuth from '../components/useAuth'
 
 const TYPES = [
   { value: 'ALL', label: 'All' },
@@ -16,7 +16,7 @@ const TYPES = [
 
 export default function UserProducts() {
   const location = useLocation()
-  const loggedIn = isLoggedIn()
+  const { loggedIn } = useAuth()
   const params = new URLSearchParams(location.search)
   const message = params.get('message')
 
