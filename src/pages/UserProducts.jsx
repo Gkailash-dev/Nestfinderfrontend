@@ -5,7 +5,6 @@ import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import PropertyCard from '../components/PropertyCard'
 import PropertyDialog from '../components/PropertyDialog'
-import useAuth from '../components/useAuth'
 
 const TYPES = [
   { value: 'ALL', label: 'All' },
@@ -16,7 +15,6 @@ const TYPES = [
 
 export default function UserProducts() {
   const location = useLocation()
-  const { loggedIn } = useAuth()
   const params = new URLSearchParams(location.search)
   const message = params.get('message')
 
@@ -106,9 +104,7 @@ export default function UserProducts() {
             <h1 className="page-title">Browse rentals</h1>
             {!loading && !error && <p className="muted" aria-live="polite">{filtered.length} {filtered.length === 1 ? 'property' : 'properties'} found</p>}
           </div>
-          {loggedIn && (
-            <Link className="btn" to="/add-property">+ Add property</Link>
-          )}
+          <Link className="btn" to="/add-property">+ Add property</Link>
         </div>
         {message && <div className="alert okk" role="status">{message}</div>}
 
