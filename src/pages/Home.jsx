@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { apiFetch } from '../services/api'
 import Navbar from '../components/Navbar'
-import { isLoggedIn } from '../components/propertyUtils'
+import { isLoggedIn, rememberNext } from '../components/propertyUtils'
 import Footer from '../components/Footer'
 import PropertyCard from '../components/PropertyCard'
 import PropertyDialog from '../components/PropertyDialog'
@@ -159,7 +159,7 @@ export default function Home() {
 
           <div className="cta">
             <div><h2>{loggedIn ? 'Own a property to rent out?' : 'Ready to get started?'}</h2><p>{loggedIn ? 'List it in two minutes with one photo and your rent.' : 'Create a free account to list a property or save your favourites.'}</p></div>
-            <Link className="btn" to={loggedIn ? '/add-property' : '/signup'}>{loggedIn ? 'List a property' : 'Sign up free'}</Link>
+            <Link className="btn" to={loggedIn ? '/add-property' : '/signup'} onClick={() => { if (!loggedIn) rememberNext('/add-property') }}>{loggedIn ? 'List a property' : 'Sign up free'}</Link>
           </div>
         </div>
       </main>
