@@ -67,6 +67,7 @@ export default function AddProperty() {
       console.error('Add property failed', err)
       const resp = err?.response
       if (resp?.status === 401 || resp?.status === 403) {
+        ;['role', 'loggedIn', 'token', 'user'].forEach((k) => localStorage.removeItem(k))
         navigate('/login')
         return
       }

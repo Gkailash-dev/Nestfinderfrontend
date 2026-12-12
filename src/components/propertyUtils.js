@@ -28,15 +28,3 @@ export function typeLabel(t) {
   const v = String(t || 'property')
   return v.charAt(0).toUpperCase() + v.slice(1).toLowerCase()
 }
-
-// Remember where a guest wanted to go so we can send them there after login.
-export function rememberNext(path) {
-  sessionStorage.setItem('nf_next', path)
-}
-
-export function takeNext() {
-  const path = sessionStorage.getItem('nf_next')
-  sessionStorage.removeItem('nf_next')
-  // internal paths only (no //host or scheme) to avoid open redirects
-  return path && /^\/(?!\/)/.test(path) ? path : null
-}

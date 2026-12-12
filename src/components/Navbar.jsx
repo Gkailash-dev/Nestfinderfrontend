@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { HouseIcon, MenuIcon } from './Icons'
-import { isLoggedIn, isAdmin, rememberNext } from './propertyUtils'
+import { isLoggedIn, isAdmin } from './propertyUtils'
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
@@ -31,7 +31,7 @@ export default function Navbar() {
         <nav className={`links${open ? ' open' : ''}`}>
           <NavLink to="/" end className={cls} onClick={close}>Home</NavLink>
           <NavLink to="/user/user_product" className={cls} onClick={close}>Browse</NavLink>
-          <NavLink to={loggedIn ? '/add-property' : '/login'} className={cls} onClick={() => { if (!loggedIn) rememberNext('/add-property'); close() }}>List a property</NavLink>
+          {loggedIn && <NavLink to="/add-property" className={cls} onClick={close}>Add property</NavLink>}
           {isAdmin() && <NavLink to="/admin/dashboard" className={cls} onClick={close}>Admin</NavLink>}
           {loggedIn ? (
             <button className="navlink" onClick={handleLogout}>Log out</button>
