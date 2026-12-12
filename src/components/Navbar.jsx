@@ -31,7 +31,7 @@ export default function Navbar() {
         <nav className={`links${open ? ' open' : ''}`}>
           <NavLink to="/" end className={cls} onClick={close}>Home</NavLink>
           <NavLink to="/user/user_product" className={cls} onClick={close}>Browse</NavLink>
-          {loggedIn && <NavLink to="/add-property" className={cls} onClick={close}>Add property</NavLink>}
+          <NavLink to="/add-property" className={cls} onClick={close}>Add property</NavLink>
           {admin && <NavLink to="/admin/dashboard" className={cls} onClick={close}>Admin</NavLink>}
           {loggedIn ? (
             <button className="navlink" onClick={handleLogout}>Log out</button>

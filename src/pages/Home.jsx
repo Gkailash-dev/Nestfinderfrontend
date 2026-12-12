@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { apiFetch } from '../services/api'
 import Navbar from '../components/Navbar'
-import useAuth from '../components/useAuth'
 import Footer from '../components/Footer'
 import PropertyCard from '../components/PropertyCard'
 import PropertyDialog from '../components/PropertyDialog'
@@ -34,7 +33,6 @@ export default function Home() {
   const [q, setQ] = useState('')
   const timer = useRef(null)
   const navigate = useNavigate()
-  const { loggedIn } = useAuth()
 
   async function fetchWho() {
     try {
@@ -118,13 +116,7 @@ export default function Home() {
                 <input aria-label="Search listings" placeholder="Try Anna Nagar, 2BHK, shop…" value={q} onChange={(e) => setQ(e.target.value)} />
                 <button className="btn" type="submit">Search</button>
               </form>
-              {loggedIn ? (
-                <Link className="btn" to="/add-property" style={{ marginTop: 16 }}>+ Add property</Link>
-              ) : (
-                <p className="alert okk" role="note" style={{ marginTop: 16, maxWidth: 520 }}>
-                  Want to add a property? <b>Please log in first.</b> <Link className="link" to="/login">Log in</Link>
-                </p>
-              )}
+              <Link className="btn" to="/add-property" style={{ marginTop: 16 }}>+ Add property</Link>
             </div>
             <div className="hero-art" aria-hidden="true">{heroArt}</div>
           </div>
@@ -166,10 +158,10 @@ export default function Home() {
 
           <div className="cta">
             <div>
-              <h2>{loggedIn ? 'Own a property to rent out?' : 'Want to add a property?'}</h2>
-              <p>{loggedIn ? 'List it in two minutes with one photo and your rent.' : 'Please log in first. After you log in, the Add property button will appear.'}</p>
+              <h2>Own a property to rent out?</h2>
+              <p>List it in two minutes with one photo and your rent. No account needed.</p>
             </div>
-            {loggedIn ? <Link className="btn" to="/add-property">Add property</Link> : <Link className="btn" to="/login">Log in</Link>}
+            <Link className="btn" to="/add-property">Add property</Link>
           </div>
         </div>
       </main>
