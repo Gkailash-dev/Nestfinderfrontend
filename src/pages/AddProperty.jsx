@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import axios from 'axios'
-import { apiFetch } from '../services/api'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 
@@ -21,16 +20,6 @@ export default function AddProperty() {
   const [error, setError] = useState(null)
   const [success, setSuccess] = useState(null)
   const navigate = useNavigate()
-
-  useEffect(() => {
-    let mounted = true
-    apiFetch('/who')
-      .then(() => {})
-      .catch(() => {
-        if (mounted) navigate('/login')
-      })
-    return () => { mounted = false }
-  }, [navigate])
 
   useEffect(() => {
     if (!imageFile) { setPreview(null); return }
@@ -77,6 +66,10 @@ export default function AddProperty() {
     } catch (err) {
       console.error('Add property failed', err)
       const resp = err?.response
+      if (resp?.status === 401 || resp?.status === 403) {
+        navigate('/login')
+        return
+      }
       const msg = resp?.data?.message || resp?.data || err.message || 'Failed to add property'
       setError(`${msg}`)
     } finally {
