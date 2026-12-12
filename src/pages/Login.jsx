@@ -36,10 +36,10 @@ export default function Login() {
         localStorage.setItem('role', role)
         localStorage.setItem('loggedIn', 'true')
         if (role === 'ADMIN' || role === 'ROLE_ADMIN') {
-          window.location.href = 'https://nestfinderfrontend.vercel.app/admin/dashboard'
+          window.location.href = `${window.location.origin}/admin/dashboard`
           return
         } else {
-          window.location.href = `https://nestfinderfrontend.vercel.app/user/user_product?message=${encodeURIComponent(message)}`
+          window.location.href = `${window.location.origin}/user/user_product?message=${encodeURIComponent(message)}`
           return
         }
       }
